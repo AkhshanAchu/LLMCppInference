@@ -1,6 +1,6 @@
 # A tiny LLM in C++, explained step by step
 
-This program runs a real language model, SmolLM2-135M, in under 400 lines of C++. You type the start of a text, and it writes the rest.
+This program runs a real language model, SmolLM2-135M. You type the start of a text, and it writes the rest.
 
 This guide explains all of it, line by line where it matters. You need to know basic C++ (functions, loops, `vector`), but nothing about AI. Keep the code open beside it.
 
@@ -18,10 +18,6 @@ This guide explains all of it, line by line where it matters. You need to know b
 10. [sampling.cpp: choosing a word](#10-samplingcpp-choosing-a-word)
 11. [loader.cpp: reading the model file](#11-loadercpp-reading-the-model-file)
 12. [One token's journey](#12-one-tokens-journey)
-13. [The numbers in the code](#13-the-numbers-in-the-code)
-14. [Good to know](#14-good-to-know)
-
-
 ---
 
 ## 1. Run it
@@ -669,33 +665,3 @@ Then the new token starts the same journey, at position 5.
 
 ---
 
-## 13. The numbers in the code
-
-| Number | Meaning |
-|---|---|
-| 576 | numbers for each token |
-| 64 | numbers in one head |
-| 32 | half a head, used in `rope` |
-| 9 | query heads |
-| 3 | key/value heads |
-| 30 | layers |
-| 49152 | tokens in the vocabulary |
-| 100000 | a constant for `rope` |
-| 8 in `attend` | the square root of 64 |
-| 8 in `loader.cpp` | the bytes that hold the header's size |
-
-Most of them come from the model's `config.json`. A different model would need different numbers.
-
----
-
-## 14. Good to know
-
-- **Use plain English prompts.** Characters such as `é` or emoji can turn into the wrong tokens, with no warning.
-- **Don't end your prompt with a space.** A space belongs to the next word.
-- **It continues text and doesn't chat.** Write the start of something, not a question.
-- **It makes things up.** It only guesses likely words. It doesn't know what's true.
-- **There are almost no error checks.** If you change the code and get nonsense or a crash, compare it with the version in the folder above.
-
-**How is this different from a big chatbot?** The main ideas are the same: tokens, attention, layers, sampling. The big ones have many more weights, and extra training to answer questions and follow instructions.
-
----
